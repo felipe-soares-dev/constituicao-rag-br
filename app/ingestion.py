@@ -35,6 +35,11 @@ def strip_line_ends(docs):
         doc.page_content = "\n".join(new_text)
     return docs
 
+def fix_hyphenation(docs):
+    for doc in docs:
+        doc.page_content = re.sub(r"(\w+)-\n([a-zà-ú]\w*)", r"\1\2", doc.page_content)
+    return docs
+
 def normalize_spaces(docs):
     for doc in docs:
         doc.page_content = doc.page_content.replace("\xa0"," ")
@@ -51,6 +56,7 @@ def load_documents():
     docs = docs[10:]
     docs = remove_header(docs)
     docs = strip_line_ends(docs)
+    docs = fix_hyphenation(docs)
     docs = normalize_spaces(docs)
     docs = fix_ordinals(docs)
     return docs
@@ -60,3 +66,11 @@ if __name__ == "__main__":
     docs = load_documents()
     print(len(docs))
     print(repr(docs[1].page_content[:80]))
+
+
+todos = []
+for doc in docs:
+    todos += re.findall(r"(\w+)-\n([a-zà-ú]\w*)", doc.page_content)
+print(len(todos))
+print(todos[:20])
+print(todos[100:120])
