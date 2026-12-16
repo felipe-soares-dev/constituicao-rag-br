@@ -64,13 +64,4 @@ def load_documents():
 
 if __name__ == "__main__":
     docs = load_documents()
-    print(len(docs))
-    print(repr(docs[1].page_content[:80]))
 
-
-todos = []
-for doc in docs:
-    todos += re.findall(r"(\w+)-\n([a-zà-ú]\w*)", doc.page_content)
-print(len(todos))
-print(todos[:20])
-print(todos[100:120])
