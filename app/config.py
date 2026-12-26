@@ -8,3 +8,6 @@ OLLAMA_URL = "http://localhost:11434"
 
 TOP_K = 3
 TEMPERATURE = 0.0
+
+CHUNK_SIZE = 1000
+CHUNK_OVERLAP = 150

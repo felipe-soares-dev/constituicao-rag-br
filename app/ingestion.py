@@ -1,5 +1,6 @@
 from langchain_community.document_loaders import PyPDFLoader
-from app.config import PDF_PATH
+from app.config import CHUNK_SIZE, CHUNK_OVERLAP, PDF_PATH
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 import re
 
 #remove cabeçalho
@@ -50,6 +51,20 @@ def fix_ordinals(docs):
         doc.page_content = re.sub( r"(\d)o\b" , r"\1º" , doc.page_content )
     return docs
 
+def split_chunks(docs):
+    splitter = RecursiveCharacterTextSplitter(chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP)
+    chunks = splitter.split_documents(docs)
+    return add_article_metadata(chunks)
+
+def add_article_metadata(chunks):
+    current_article = None
+    for chunk in chunks:
+        matches = re.findall(r"Art\. (\d+)", chunk.page_content)
+        if matches:
+            current_article = matches[-1]
+        chunk.metadata["artigo"] = current_article
+    return chunks
+
 def load_documents():
     loader = PyPDFLoader(PDF_PATH)
     docs = loader.load()
@@ -64,4 +79,4 @@ def load_documents():
 
 if __name__ == "__main__":
     docs = load_documents()
-
+    
