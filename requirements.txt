@@ -1,3 +1,5 @@
 langchain-community
 langchain-text-splitters
 pypdf
+langchain-ollama
+langchain-chroma

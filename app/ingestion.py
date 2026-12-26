@@ -57,7 +57,7 @@ def split_chunks(docs):
     return add_article_metadata(chunks)
 
 def add_article_metadata(chunks):
-    current_article = None
+    current_article = "Preâmbulo"
     for chunk in chunks:
         matches = re.findall(r"Art\. (\d+)", chunk.page_content)
         if matches:
